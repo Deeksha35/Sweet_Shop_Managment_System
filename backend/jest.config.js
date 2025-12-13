@@ -1,0 +1,11 @@
+module.exports = {
+  testEnvironment: 'node',
+  testMatch: ['**/src/tests/**/*.test.js'],
+  collectCoverageFrom: [
+    'src/**/*.js',
+    '!src/server.js',
+    '!src/tests/**',
+  ],
+  coveragePathIgnorePatterns: ['/node_modules/'],
+  testTimeout: 30000,
+};
