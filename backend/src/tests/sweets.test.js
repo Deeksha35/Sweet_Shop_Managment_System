@@ -4,6 +4,7 @@ const { connectDB, disconnectDB } = require('../utils/database');
 const Sweet = require('../models/Sweet');
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
+const jwt = require('jsonwebtoken');
 
 let app;
 let adminToken;
