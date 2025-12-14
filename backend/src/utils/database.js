@@ -6,10 +6,7 @@ const mongoose = require('mongoose');
  */
 async function connectDB() {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/sweet-shop', {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/sweet-shop');
     console.log(`MongoDB Connected: ${conn.connection.host}`);
     return conn;
   } catch (error) {
