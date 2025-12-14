@@ -47,9 +47,8 @@ const sweetSchema = new mongoose.Schema({
 });
 
 // Update the updatedAt field before saving
-sweetSchema.pre('save', function (next) {
+sweetSchema.pre('save', function () {
   this.updatedAt = Date.now();
-  next();
 });
 
 module.exports = mongoose.model('Sweet', sweetSchema);

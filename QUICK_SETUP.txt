@@ -1,0 +1,189 @@
+# System Requirements & Package List
+
+## Before Starting - Install These First
+
+### Required Software (Install in order)
+
+1. **Node.js & npm**
+   - Download: https://nodejs.org/ (Choose LTS version)
+   - Version needed: Node.js 14+ (npm 6+)
+   - After install, verify: `node --version` and `npm --version`
+
+2. **MongoDB**
+   - Option A (Local): https://www.mongodb.com/try/download/community
+   - Option B (Cloud): MongoDB Atlas at https://www.mongodb.com/cloud/atlas
+   - Verify: `mongod --version` (for local installation)
+
+3. **Git** (Optional but recommended)
+   - Download: https://git-scm.com/
+
+---
+
+## Quick Setup (Copy & Paste Commands)
+
+### Windows Users
+
+```powershell
+# Navigate to backend
+cd backend
+npm install
+
+# Navigate to frontend
+cd frontend
+npm install
+
+# Back to backend to seed database
+cd ../backend
+npm run seed
+
+# Start backend (keep running)
+npm run dev
+
+# In a new terminal, start frontend
+cd ../frontend
+npm start
+```
+
+### Mac/Linux Users
+
+```bash
+# Navigate to backend
+cd backend
+npm install
+
+# Navigate to frontend  
+cd frontend
+npm install
+
+# Back to backend to seed database
+cd ../backend
+npm run seed
+
+# Start backend (keep running)
+npm run dev
+
+# In a new terminal, start frontend
+cd ../frontend
+npm start
+```
+
+---
+
+## What Gets Installed
+
+### Backend Packages (automatically installed with npm install)
+```
+✓ express - Web server framework
+✓ mongoose - MongoDB database connector
+✓ jsonwebtoken - JWT authentication
+✓ bcryptjs - Password encryption
+✓ cors - Cross-origin resource sharing
+✓ dotenv - Environment variable management
+✓ jest - Testing framework
+✓ supertest - API testing
+✓ nodemon - Auto-restart on file changes
+```
+
+### Frontend Packages (automatically installed with npm install)
+```
+✓ react - UI library
+✓ react-dom - React DOM rendering
+✓ react-router-dom - Page routing
+✓ axios - HTTP client
+✓ react-scripts - Build tools
+```
+
+---
+
+## After Installation - Three Ways to Run
+
+### Method 1: Startup Scripts (Easiest)
+```
+Windows: Double-click start.bat
+Mac/Linux: Run ./start.sh
+```
+
+### Method 2: Manual (Two Terminals)
+```
+Terminal 1: cd backend && npm run dev
+Terminal 2: cd frontend && npm start
+```
+
+### Method 3: Individual Commands
+```bash
+# Terminal 1
+cd backend && npm install && npm run seed && npm run dev
+
+# Terminal 2  
+cd frontend && npm install && npm start
+```
+
+---
+
+## Access the Application
+
+1. **Frontend**: Open http://localhost:3000
+2. **Backend API**: http://localhost:5000
+
+---
+
+## Default Login Credentials
+
+After running `npm run seed`:
+
+**Admin Account**
+- Email: admin@sweetshop.com
+- Password: admin123456
+
+**Customer Account**
+- Email: customer@sweetshop.com
+- Password: customer123456
+
+---
+
+## Create .env File (Backend)
+
+Create a file named `.env` in the backend folder:
+
+```
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://localhost:27017/sweet-shop
+JWT_SECRET=your-super-secret-key-here-minimum-32-chars
+BCRYPT_ROUNDS=10
+```
+
+---
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| MongoDB connection error | Make sure MongoDB is running (run `mongod` in another terminal) |
+| Port 5000 already in use | Kill the process or change PORT in .env |
+| Port 3000 already in use | React will ask to use a different port, click Y |
+| npm install fails | Try: `npm install --legacy-peer-deps` |
+| Blank page on localhost:3000 | Wait a few seconds, then refresh browser |
+
+---
+
+## File Sizes After Installation
+
+- Backend (with node_modules): ~500 MB
+- Frontend (with node_modules): ~1 GB
+- Total with both: ~1.5 GB
+
+Disk space needed: **2 GB minimum**
+
+---
+
+## Success Indicators
+
+✅ Backend shows: "Server running on port 5000"
+✅ Frontend shows: "Compiled successfully!"
+✅ Can access: http://localhost:3000
+✅ Can login with provided credentials
+
+---
+
+**You're ready to go! No additional configuration needed.** 🚀
