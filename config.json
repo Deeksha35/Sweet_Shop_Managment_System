@@ -1,0 +1,76 @@
+{
+  "project": {
+    "name": "Sweet Shop Management System",
+    "version": "1.0.0",
+    "description": "A full-stack sweet shop management system with TDD approach",
+    "author": "Deeksha35",
+    "email": "snaikdeeksha2@gmail.com"
+  },
+  "technology": {
+    "backend": {
+      "runtime": "Node.js",
+      "framework": "Express.js",
+      "database": "MongoDB",
+      "authentication": "JWT",
+      "testing": "Jest + Supertest"
+    },
+    "frontend": {
+      "framework": "React 18",
+      "routing": "React Router v7",
+      "http_client": "Axios",
+      "styling": "CSS3"
+    }
+  },
+  "features": {
+    "user": [
+      "User Registration",
+      "User Login",
+      "Browse Sweets",
+      "Search & Filter",
+      "Purchase Sweets",
+      "View Inventory"
+    ],
+    "admin": [
+      "Add Sweets",
+      "Edit Sweets",
+      "Delete Sweets",
+      "Manage Stock",
+      "View Analytics"
+    ]
+  },
+  "ports": {
+    "backend": 5000,
+    "frontend": 3000,
+    "mongodb": 27017
+  },
+  "credentials": {
+    "admin": {
+      "email": "admin@sweetshop.com",
+      "password": "admin123456",
+      "role": "admin"
+    },
+    "customer": {
+      "email": "customer@sweetshop.com",
+      "password": "customer123456",
+      "role": "user"
+    }
+  },
+  "api_endpoints": {
+    "auth": [
+      "POST /api/auth/register",
+      "POST /api/auth/login"
+    ],
+    "sweets": [
+      "GET /api/sweets",
+      "GET /api/sweets/:id",
+      "GET /api/sweets/search",
+      "POST /api/sweets (Admin)",
+      "PUT /api/sweets/:id (Admin)",
+      "DELETE /api/sweets/:id (Admin)"
+    ],
+    "inventory": [
+      "POST /api/inventory/:id/purchase",
+      "POST /api/inventory/:id/restock (Admin)"
+    ]
+  }
+}
