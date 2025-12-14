@@ -314,18 +314,42 @@ I used GitHub Copilot extensively throughout this project for:
 
 ## Running the Application
 
-### Start Both Servers
+### Option 1: Automated Startup (Windows)
+
+Simply double-click `start.bat` in the project root:
+```bash
+start.bat
+```
+
+This will:
+1. Start MongoDB (if needed)
+2. Install dependencies
+3. Seed the database with sample data
+4. Start both backend and frontend servers
+5. Display credentials and access URLs
+
+### Option 2: Manual Startup
 
 **Terminal 1 - Backend:**
 ```bash
 cd backend
+npm install  # If not already done
+npm run seed # Seed database with sample data
 npm run dev
 ```
 
 **Terminal 2 - Frontend:**
 ```bash
 cd frontend
+npm install  # If not already done
 npm start
+```
+
+### Option 3: Using Scripts (Linux/macOS)
+
+```bash
+chmod +x start.sh
+./start.sh
 ```
 
 ### Quick Test Flow
@@ -335,6 +359,73 @@ npm start
 4. Use filters and search
 5. Purchase items (decrease quantity)
 6. For admin features, create an account with admin privileges in MongoDB
+
+## Testing
+
+### Running Backend Tests
+
+```bash
+cd backend
+
+# Run all tests
+npm test
+
+# Run specific test file
+npm test auth.test.js
+
+# Run with coverage report
+npm test:coverage
+
+# Watch mode (re-run on file changes)
+npm run test:watch
+```
+
+### Test Coverage
+
+The backend includes comprehensive tests for:
+
+**Authentication Tests (7 tests)**
+- User registration with validation
+- User login with credentials
+- Duplicate username/email prevention
+- Missing field validation
+- JWT token generation
+- Token-based authorization
+
+**Sweets Endpoints Tests (12 tests)**
+- GET all sweets with pagination
+- GET single sweet by ID
+- Search by name (case-insensitive)
+- Filter by category
+- Filter by price range
+- Combine multiple filters
+- Create sweet (admin only)
+- Update sweet (admin only)
+- Delete sweet (admin only)
+- Authorization checks
+
+**Inventory Management Tests (11 tests)**
+- Purchase sweet (decrease quantity)
+- Insufficient quantity handling
+- Restock sweet (admin only)
+- Admin authorization verification
+- Input validation
+- Error handling for non-existent items
+
+**Total Test Coverage: 30+ test cases**
+
+### Running Tests with Coverage
+
+```bash
+cd backend
+npm run test:coverage
+```
+
+This generates a coverage report showing:
+- Line coverage
+- Branch coverage
+- Function coverage
+- Statement coverage
 
 ## Database Schema
 
@@ -398,19 +489,88 @@ npm start
 
 ## Deployment
 
+### Preparing for Deployment
+
+1. **Update Environment Variables**
+   - Change JWT_SECRET to a strong random key
+   - Update MONGODB_URI to production database
+   - Set NODE_ENV=production
+
+2. **Build Frontend for Production**
+   ```bash
+   cd frontend
+   npm run build
+   ```
+
 ### Backend Deployment (Heroku/Railway)
+
+**Using Heroku:**
+
 ```bash
 cd backend
-# Create Procfile with: web: npm start
+npm install -g heroku
+heroku login
+
+# Create Procfile
+echo "web: npm start" > Procfile
+
+# Create heroku app
+heroku create your-app-name
+
+# Set environment variables
+heroku config:set MONGODB_URI=your_mongodb_uri
+heroku config:set JWT_SECRET=your_secret_key
+heroku config:set NODE_ENV=production
+
+# Deploy
 git push heroku main
 ```
 
+**Using Railway:**
+
+1. Connect GitHub repository to Railway
+2. Add environment variables in Railway dashboard
+3. Deploy automatically on push
+
 ### Frontend Deployment (Vercel/Netlify)
-```bash
-cd frontend
-npm run build
-# Deploy build folder to Vercel/Netlify
-```
+
+**Using Vercel (Recommended for Next.js/React):**
+
+1. Install Vercel CLI:
+   ```bash
+   npm i -g vercel
+   ```
+
+2. Deploy:
+   ```bash
+   cd frontend
+   vercel
+   ```
+
+3. Configure environment variables in Vercel dashboard
+
+**Using Netlify:**
+
+1. Build the project:
+   ```bash
+   cd frontend
+   npm run build
+   ```
+
+2. Connect GitHub to Netlify
+3. Set build command: `npm run build`
+4. Set publish directory: `build/`
+
+### Production Checklist
+
+- [ ] MongoDB connection string configured
+- [ ] JWT_SECRET changed to strong key
+- [ ] NODE_ENV set to production
+- [ ] Frontend API endpoint updated to production backend
+- [ ] CORS configured for production domain
+- [ ] Error logging set up
+- [ ] Database backups configured
+- [ ] SSL/TLS certificates installed
 
 ## Troubleshooting
 
